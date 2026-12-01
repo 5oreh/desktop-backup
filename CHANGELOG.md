@@ -1,5 +1,33 @@
 # Änderungsprotokoll
 
+## Version 2.11 (2026-12-01)
+
+- Das Programm heißt ab sofort **DesktopBackup** (Fenstertitel, Ausgaben, Dokumentation); Dateiname: `DesktopBackup-2.11.py`
+- Funktional identisch mit Version 2.10
+
+## Version 2.10 (2026-12-01)
+
+- Versteckte Dateien (beginnend mit `.`) und das Programm selbst werden konsequent überall ignoriert: beim Sichern, Wiederherstellen, in der Vorschau und bei den „neu hinzugekommen“-Einträgen
+- Bestehende Sicherungen, die solche Einträge enthalten, zeigen und stellen sie nicht mehr wieder her
+
+## Version 2.9 (2026-12-01)
+
+- Das Programm ignoriert sich selbst (eigenes Skript bzw. Starter auf dem Desktop) bei den „neu hinzugekommen“-Einträgen
+- Versteckte Dateien werden bei den „neu hinzugekommen“-Einträgen nicht mehr berücksichtigt
+
+## Version 2.8 (2026-12-01)
+
+- Vorschau: neu hinzugekommene Einträge (in der Sicherung nicht enthalten) erscheinen als **blaue Punkte** an ihrer aktuellen Position, in der Dateiliste blau markiert, Legende „neu hinzugekommen“, Zählung in der Kopfzeile
+
+## Version 2.7 (2026-12-01)
+
+- Beim Wiederherstellen werden **neu hinzugekommene** Dateien/Verknüpfungen (in der Sicherung noch nicht enthalten) automatisch **zentriert auf dem Bildschirm** angeordnet, damit man sie sofort sieht und neu positionieren kann
+- (Löst den Ansatz aus 2.6 ab: fehlende Einträge werden wieder nur gemeldet)
+
+## Version 2.6 (2026-12-01)
+
+- Zuerst: Zentrieren fehlender Einträge mit Merkliste (in 2.7 durch die oben genannte Funktion ersetzt)
+
 ## Version 2.5 (2026-11-24)
 
 - Explizite Versionsfestlegung erweitert: `gi.require_version("Gdk", "3.0")` vor dem Import

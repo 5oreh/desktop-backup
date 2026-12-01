@@ -1,4 +1,4 @@
-# Desktop-Symbolpositionen
+# DesktopBackup
 
 Sichern und Wiederherstellen der Desktop-Symbolpositionen unter **Linux Mint 22.3 (Cinnamon / Nemo)**.
 
@@ -10,9 +10,11 @@ Das Programm ist eine kleine GTK-3-Anwendung: Es liest die Symbolpositionen des 
 
 - **Sichern** aller Desktop-Symbolpositionen (`metadata::nemo-icon-position`) als ZIP-Datei im Sicherungsordner
 - **Wiederherstellen** mit grafischer Vorschau: Nummern auf einem skalierten Desktop-Schema neben jedem Punkt, plus Dateiliste (fehlende Dateien werden rot markiert)
+- **Neu hinzugekommene Einträge** (seit der Sicherung) werden in der Vorschau blau markiert und beim Wiederherstellen automatisch zentriert auf dem Bildschirm angeordnet
 - **Automatische Desktop-Aktualisierung** nach dem Wiederherstellen (xdotool-F5 bzw. Neustart von `nemo-desktop`)
 - **Desktop-Profile** (z. B. Laptop-Layout, Monitor-Ausbaustufen) – jedes mit eigener letzter Sicherung
 - **Aufräumautomatik:** pro Profil bleiben nur die **5 neuesten Sicherungen** im Sicherungsordner, ältere werden beim Sichern gelöscht
+- Versteckte Dateien und das Programm selbst werden beim Sichern, Wiederherstellen und in der Vorschau ignoriert
 - **Nur native GTK-Dialoge:** Dateiauswahl, Meldungen und Eingabedialoge im Systemdesign
 - Kompatibilität der Konfigurationsdatei mit Programmversionen ≥ 1.x (automatische Migration beim Start)
 
@@ -31,7 +33,7 @@ sudo apt install python3-gi gir1.2-gtk-3.0
 Start:
 
 ```bash
-python3 Pfad/zum/desktop-symbolpositionen.py
+python3 Pfad/zum/DesktopBackup-2.11.py
 ```
 
 Empfehlung: eine kleine Verknüpfung im Hauptmenü anlegen („Hauptmenü bearbeiten“ → Neuer Eintrag, Befehl wie oben), als Symbol kann manuell ein SVG gewählt werden.
@@ -39,7 +41,7 @@ Empfehlung: eine kleine Verknüpfung im Hauptmenü anlegen („Hauptmenü bearbe
 ## Benutzung
 
 1. **Jetzt sichern** – erzeugt eine ZIP-Datei im Sicherungsordner (Name: Profil-Präfix + Zeitstempel; Profil „Standard“ erhält kein Präfix).
-2. **Wiederherstellen** – Archiv auswählen, Vorschau prüfen (grüne/rote Markierung beachten), mit „Wiederherstellen“ bestätigen.
+2. **Wiederherstellen** – Archiv auswählen, Vorschau prüfen (grün = vorhanden, rot = fehlt, blau = neu hinzugekommen), mit „Wiederherstellen“ bestätigen.
 3. **Neues Profil / Umbenennen / Löschen** – für mehrere Monitor-Szenarien bzw. Laptop-Layouts.
 
 ### Sicherungsdateien
@@ -58,7 +60,7 @@ Inhalt:
 
 ### Konfiguration
 
-`~/.config/desktop-symbolpositionen/config.json`
+`~/.config/desktop-symbolpositionen/config.json` (Pfad aus Kompatibilitätsgründen unverändert)
 
 ```json
 {
@@ -80,7 +82,7 @@ Inhalt:
 
 ## Änderungsprotokoll
 
-Siehe [CHANGELOG.md](CHANGELOG.md). Derzeitige Version: **2.5**.
+Siehe [CHANGELOG.md](CHANGELOG.md). Derzeitige Version: **2.11**.
 
 ## Technische Voraussetzungen
 
