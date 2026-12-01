@@ -20,7 +20,7 @@ Das Programm ist eine kleine GTK-3-Anwendung: Es liest die Symbolpositionen des 
 
 ## Abbildung
 
-![Abbildung](images/desktop-symbolpositionen.png)
+![Abbildung](images/DesktopBackup.png)
 
 ## Installation
 
